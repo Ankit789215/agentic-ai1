@@ -4,16 +4,20 @@ APK ML Detection Web UI - Flask application for visual APK analysis
 """
 
 import os
+import sys
 import json
 import time
 import base64
+import tempfile
+import shutil
 from pathlib import Path
 from flask import Flask, render_template, request, jsonify, send_file, redirect, url_for
 from werkzeug.utils import secure_filename
-import tempfile
-import shutil
+
 from apk_ml_trainer import APKMLTrainer
 from apk_predictor import predict_apk
+from advanced_apk_analyzer import AdvancedAPKAnalyzer
+from fraud_prevention_system import validate_upload_security, get_security_report, is_ip_blocked
 import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
@@ -36,6 +40,17 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+def get_available_models():
+    """Get list of available ML models"""
+    try:
+        trainer = APKMLTrainer()
+        if trainer.load_models():
+            return list(trainer.models.keys()) if hasattr(trainer, 'models') else ['NeuralNetwork']
+        return []
+    except Exception as e:
+        print(f"Error getting models: {e}")
+        return []
 
 def get_analysis_history():
     """Get analysis history from evidence directory"""
@@ -78,19 +93,25 @@ def create_visualization_data():
     
     if not data:
         return None
-    
-    # Create DataFrame for analysis
-    df = pd.DataFrame(data)
-    
-    # Calculate statistics
-    stats = {
-        'total_analyzed': len(df),
-        'modded_count': len(df[df.get('risk_score', 0) > 0.5]) if 'risk_score' in df.columns else 0,
-        'clean_count': len(df[df.get('risk_score', 0) <= 0.5]) if 'risk_score' in df.columns else 0,
-        'avg_risk_score': df['risk_score'].mean() if 'risk_score' in df.columns else 0
-    }
-    
-    return stats
+        # Defensive: handle empty data and missing columns
+        if not data:
+            return {
+                'total_analyzed': 0,
+                'modded_count': 0,
+                'clean_count': 0,
+                'avg_risk_score': 0,
+                'message': 'No evidence data found.'
+            }
+        df = pd.DataFrame(data)
+        if 'risk_score' not in df.columns:
+            df['risk_score'] = 0
+        stats = {
+            'total_analyzed': len(df),
+            'modded_count': int((df['risk_score'] > 0.5).sum()),
+            'clean_count': int((df['risk_score'] <= 0.5).sum()),
+            'avg_risk_score': float(df['risk_score'].mean()) if len(df) > 0 else 0
+        }
+        return stats
 
 @app.route('/')
 def index():
@@ -104,7 +125,15 @@ def index():
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
-    """Handle APK file upload and analysis"""
+    """Handle APK file upload with comprehensive security validation"""
+    # Get client information
+    user_ip = request.remote_addr
+    user_agent = request.headers.get('User-Agent', '')
+    
+    # Check if IP is blocked
+    if is_ip_blocked(user_ip):
+        return jsonify({'error': 'Access denied'}), 403
+    
     if 'file' not in request.files:
         return jsonify({'error': 'No file provided'}), 400
     
@@ -117,24 +146,51 @@ def upload_file():
         filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
         file.save(filepath)
         
+        # Get file size for security validation
+        file_size = os.path.getsize(filepath)
+        
+        # Comprehensive security validation
+        security_validation = validate_upload_security(filepath, file_size, user_ip, user_agent)
+        
+        if not security_validation['is_valid']:
+            # Remove the file if validation failed
+            os.remove(filepath)
+            return jsonify({
+                'error': 'Security validation failed',
+                'details': security_validation['errors'],
+                'risk_level': security_validation['risk_level']
+            }), 400
+        
         try:
             # Analyze the APK
             trainer = APKMLTrainer()
             if not trainer.load_models():
-                return jsonify({'error': 'ML models not found. Please train models first.'}), 500
+                    os.remove(filepath)
+                    return jsonify({'error': 'ML models not found. Please train models first.', 'message': 'Upload failed: No trained ML models found.'}), 500
             
-            # Get prediction
-            result = trainer.predict(filepath, 'RandomForest')
+            # Get prediction - use the first available model
+            available_models = get_available_models()
+            if not available_models:
+                    os.remove(filepath)
+                    return jsonify({'error': 'No ML models available. Please train models first.', 'message': 'Upload failed: No available ML models.'}), 500
+            
+            model_name = available_models[0]
+            result = trainer.predict(filepath, model_name)
             
             if result:
-                # Save analysis result
+                # Save analysis result with security information
                 analysis_data = {
                     'filename': filename,
                     'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'),
                     'prediction': result['prediction'],
                     'confidence': result['confidence'],
                     'probabilities': result['probability'],
-                    'filepath': filepath
+                    'filepath': filepath,
+                    'security': {
+                        'risk_level': security_validation['risk_level'],
+                        'warnings': security_validation['warnings'],
+                        'security_flags': security_validation['security_flags']
+                    }
                 }
                 
                 # Save to evidence directory
@@ -150,12 +206,14 @@ def upload_file():
                     'analysis': analysis_data
                 })
             else:
-                return jsonify({'error': 'Analysis failed'}), 500
+                    os.remove(filepath)
+                    return jsonify({'error': 'Analysis failed', 'message': 'Upload failed: APK analysis did not return a result.'}), 500
                 
         except Exception as e:
-            return jsonify({'error': f'Analysis error: {str(e)}'}), 500
+                os.remove(filepath)
+                return jsonify({'error': f'Analysis error: {str(e)}', 'message': 'Upload failed due to an internal error.'}), 500
     else:
-        return jsonify({'error': 'Invalid file type. Please upload APK files only.'}), 400
+            return jsonify({'error': 'Invalid file type. Please upload APK files only.', 'message': 'Upload failed: Only APK files are allowed.'}), 400
 
 @app.route('/analyze/<filename>')
 def analyze_file(filename):
@@ -170,7 +228,13 @@ def analyze_file(filename):
         if not trainer.load_models():
             return jsonify({'error': 'ML models not found'}), 500
         
-        result = trainer.predict(filepath, 'RandomForest')
+        # Get prediction - use the first available model
+        available_models = get_available_models()
+        if not available_models:
+            return jsonify({'error': 'No ML models available. Please train models first.'}), 500
+        
+        model_name = available_models[0]
+        result = trainer.predict(filepath, model_name)
         
         if result:
             return jsonify({
@@ -200,15 +264,75 @@ def stats():
     stats = create_visualization_data()
     return jsonify(stats)
 
-@app.route('/train')
+@app.route('/models')
+def get_models():
+    """Get available ML models"""
+    models = get_available_models()
+    return jsonify({
+        'available_models': models,
+        'count': len(models)
+    })
+
+@app.route('/security')
+def get_security_info():
+    """Get security information and statistics"""
+    try:
+        security_report = get_security_report()
+        return jsonify({
+            'success': True,
+            'security_report': security_report
+        })
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/train', methods=['POST'])
 def train_models():
     """Train ML models"""
     try:
-        from train_apk_models import main as train_main
-        train_main()
-        return jsonify({'success': True, 'message': 'Models trained successfully'})
+        import subprocess
+        import sys
+        
+        # Run training in a separate process to avoid blocking
+        result = subprocess.run([
+            sys.executable, 'train_apk_models.py'
+        ], capture_output=True, text=True, timeout=300)  # 5 minute timeout
+        
+        if result.returncode == 0:
+            return jsonify({
+                'success': True, 
+                'message': 'Models trained successfully',
+                'output': result.stdout
+            })
+        else:
+            return jsonify({
+                'error': f'Training failed: {result.stderr}',
+                'output': result.stdout
+            }), 500
+            
+    except subprocess.TimeoutExpired:
+        return jsonify({'error': 'Training timed out. Please try again.'}), 500
     except Exception as e:
         return jsonify({'error': f'Training failed: {str(e)}'}), 500
+
+@app.route('/advanced_analysis/<filename>')
+def advanced_analysis(filename):
+    """Perform advanced analysis on uploaded APK"""
+    try:
+        file_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        if not os.path.exists(file_path):
+            return jsonify({'error': 'File not found'}), 404
+        
+        # Perform advanced analysis
+        analyzer = AdvancedAPKAnalyzer()
+        results = analyzer.analyze_apk(file_path)
+        
+        return jsonify({
+            'success': True,
+            'analysis': results
+        })
+        
+    except Exception as e:
+        return jsonify({'error': f'Analysis failed: {str(e)}'}), 500
 
 @app.route('/visualize')
 def visualize():
@@ -252,9 +376,9 @@ def visualize():
         time_fig = None
     
     return jsonify({
-        'prediction_chart': plotly.utils.plotlyJSONEncoder.encode(pred_fig),
-        'confidence_chart': plotly.utils.plotlyJSONEncoder.encode(conf_fig),
-        'time_chart': plotly.utils.plotlyJSONEncoder.encode(time_fig) if time_fig else None
+        'prediction_chart': plotly.utils.PlotlyJSONEncoder().encode(pred_fig),
+        'confidence_chart': plotly.utils.PlotlyJSONEncoder().encode(conf_fig),
+        'time_chart': plotly.utils.PlotlyJSONEncoder().encode(time_fig) if time_fig else None
     })
 
 if __name__ == '__main__':

@@ -1,12 +1,10 @@
 {
-  "suspect": "YouTube.apk",
+  "suspect": "data\\evidence\\appshield_evidence\\740b0348ac3813039d2801f1e5c861f3946b8ba42b39281fe1bab640b8b013d4.apk",
   "sha256": "740b0348ac3813039d2801f1e5c861f3946b8ba42b39281fe1bab640b8b013d4",
-  "time": "2025-10-18 21:09:28",
+  "time": "2025-10-19 20:19:45",
   "indicators": [
-    "no_certificate",
-    "fuzzy_0"
+    "no_certificate"
   ],
   "is_cracked": false,
-  "cert_fingerprint": null,
-  "fuzzy_similarity": 0
+  "cert_fingerprint": null
 }

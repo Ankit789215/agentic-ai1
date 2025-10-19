@@ -7,6 +7,7 @@ import os
 import sys
 import argparse
 from pathlib import Path
+
 from apk_ml_trainer import APKMLTrainer
 
 def predict_apk(apk_path: str, model_name: str = 'RandomForest'):

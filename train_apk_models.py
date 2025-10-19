@@ -5,10 +5,12 @@ Integrates with existing AppShield agent and creates ML models
 """
 
 import os
+import sys
 import json
 import time
 from pathlib import Path
-from apk_ml_trainer import APKMLTrainer, create_training_dataset
+
+from apk_ml_trainer import APKMLTrainer
 
 def analyze_existing_evidence():
     """Analyze existing AppShield evidence to create training labels."""

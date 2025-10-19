@@ -17,38 +17,34 @@ def test_imports():
         import flask
         print("Flask imported successfully")
     except ImportError as e:
-        print(f"Flask import failed: {e}")
-        return False
+        raise AssertionError(f"Flask import failed: {e}")
     
     try:
         import plotly
         print("Plotly imported successfully")
     except ImportError as e:
-        print(f"Plotly import failed: {e}")
-        return False
+        raise AssertionError(f"Plotly import failed: {e}")
     
     try:
         import pandas
         print("Pandas imported successfully")
     except ImportError as e:
-        print(f"Pandas import failed: {e}")
-        return False
+        raise AssertionError(f"Pandas import failed: {e}")
     
     try:
         import numpy
         print("NumPy imported successfully")
     except ImportError as e:
-        print(f"NumPy import failed: {e}")
-        return False
+        raise AssertionError(f"NumPy import failed: {e}")
     
     try:
         import sklearn
         print("Scikit-learn imported successfully")
     except ImportError as e:
-        print(f"Scikit-learn import failed: {e}")
-        return False
-    
-    return True
+        raise AssertionError(f"Scikit-learn import failed: {e}")
+
+    # If we reached this point, imports succeeded
+    return None
 
 def test_app_creation():
     """Test if the Flask app can be created"""
@@ -63,12 +59,9 @@ def test_app_creation():
         expected_routes = ['/', '/upload', '/history', '/stats', '/train', '/visualize']
         
         for route in expected_routes:
-            if route in routes:
-                print(f"Route {route} registered")
-            else:
-                print(f"Route {route} missing")
-        
-        return True
+            assert route in routes, f"Route {route} missing from Flask app"
+
+        return None
     except Exception as e:
         print(f"Flask app creation failed: {e}")
         return False
@@ -86,32 +79,21 @@ def test_file_structure():
         'requirements.txt'
     ]
     
-    all_exist = True
     for file_path in required_files:
-        if Path(file_path).exists():
-            print(f"{file_path} exists")
-        else:
-            print(f"{file_path} missing")
-            all_exist = False
-    
-    return all_exist
+        assert Path(file_path).exists(), f"Required file missing: {file_path}"
+
+    return None
 
 def test_ml_models():
     """Test if ML models exist"""
     print("\nTesting ML models...")
     
     models_dir = Path("training_data")
-    if models_dir.exists():
-        pkl_files = list(models_dir.glob("*.pkl"))
-        if pkl_files:
-            print(f"Found {len(pkl_files)} model files")
-            return True
-        else:
-            print("No .pkl model files found")
-            return False
-    else:
-        print("training_data directory not found")
-        return False
+    assert models_dir.exists(), "training_data directory not found"
+    pkl_files = list(models_dir.glob("*.pkl"))
+    assert pkl_files, "No .pkl model files found in training_data"
+
+    return None
 
 def main():
     """Main test function"""

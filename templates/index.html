@@ -3,23 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APK ML Detection Dashboard</title>
+    <title>AI-Powered APK Detection | Secure Your Apps</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
     <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <!-- 3D Background Animation -->
+    <div id="threejs-container"></div>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-logo">
                 <i class="fas fa-shield-alt"></i>
-                <span>APK Shield</span>
+                <span>APK Shield AI</span>
             </div>
             <div class="nav-menu">
                 <a href="#dashboard" class="nav-link active">Dashboard</a>
-                <a href="#upload" class="nav-link">Upload</a>
+                <a href="#upload" class="nav-link">Analyze</a>
                 <a href="#history" class="nav-link">History</a>
                 <a href="#analytics" class="nav-link">Analytics</a>
             </div>
@@ -31,10 +35,15 @@
         <!-- Dashboard Section -->
         <section id="dashboard" class="section active">
             <div class="container">
-                <h1 class="section-title animate__animated animate__fadeInDown">
-                    <i class="fas fa-chart-line"></i>
-                    APK ML Detection Dashboard
-                </h1>
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <h1 class="hero-title animate__animated animate__fadeInDown">
+                        AI-Powered APK Detection
+                    </h1>
+                    <p class="hero-subtitle animate__animated animate__fadeInUp">
+                        Advanced machine learning technology to identify cracked, modified, or malicious Android applications with precision and confidence.
+                    </p>
+                </div>
                 
                 <!-- Stats Cards -->
                 <div class="stats-grid">
@@ -54,7 +63,7 @@
                         </div>
                         <div class="stat-content">
                             <h3 id="modded-count">{{ stats.modded_count if stats else 0 }}</h3>
-                            <p>Modded APKs</p>
+                            <p>Modified APKs</p>
                         </div>
                     </div>
                     
@@ -64,7 +73,7 @@
                         </div>
                         <div class="stat-content">
                             <h3 id="clean-count">{{ stats.clean_count if stats else 0 }}</h3>
-                            <p>Clean APKs</p>
+                            <p>Original APKs</p>
                         </div>
                     </div>
                     
@@ -80,16 +89,16 @@
                 </div>
 
                 <!-- Quick Actions -->
-                <div class="quick-actions">
+                <div class="quick-actions" style="text-align: center; margin: 3rem 0;">
                     <button class="btn btn-primary" onclick="showUploadSection()">
                         <i class="fas fa-upload"></i>
-                        Upload APK
+                        Analyze APK File
                     </button>
                     <button class="btn btn-secondary" onclick="trainModels()">
                         <i class="fas fa-brain"></i>
-                        Train Models
+                        Train AI Models
                     </button>
-                    <button class="btn btn-info" onclick="refreshStats()">
+                    <button class="btn btn-secondary" onclick="refreshStats()">
                         <i class="fas fa-sync"></i>
                         Refresh Stats
                     </button>
@@ -101,18 +110,19 @@
         <section id="upload" class="section">
             <div class="container">
                 <h2 class="section-title">
-                    <i class="fas fa-cloud-upload-alt"></i>
-                    Upload APK for Analysis
+                    <i class="fas fa-microscope"></i>
+                    AI-Powered APK Analysis
                 </h2>
                 
                 <div class="upload-area" id="upload-area">
                     <div class="upload-content">
-                        <i class="fas fa-file-upload upload-icon"></i>
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
                         <h3>Drop APK files here or click to browse</h3>
-                        <p>Supported format: .apk (Max size: 500MB)</p>
+                        <p>Our AI will analyze your APK for modifications, malware, and authenticity</p>
                         <input type="file" id="file-input" accept=".apk" multiple style="display: none;">
                         <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">
-                            Choose Files
+                            <i class="fas fa-folder-open"></i>
+                            Choose APK Files
                         </button>
                     </div>
                 </div>
@@ -122,12 +132,113 @@
                     <div class="progress-bar">
                         <div class="progress-fill" id="progress-fill"></div>
                     </div>
-                    <p id="progress-text">Uploading...</p>
+                    <p id="progress-text">Analyzing APK...</p>
                 </div>
 
                 <!-- Analysis Results -->
                 <div id="analysis-results" class="analysis-results" style="display: none;">
                     <!-- Results will be populated by JavaScript -->
+                </div>
+
+                <!-- Advanced Analysis Section -->
+                <div id="advanced-analysis" class="advanced-analysis" style="display: none;">
+                    <h3><i class="fas fa-microscope"></i> Advanced AI Analysis</h3>
+                    <div class="analysis-tabs">
+                        <button class="tab-btn active" onclick="showAnalysisTab('static')">Static Analysis</button>
+                        <button class="tab-btn" onclick="showAnalysisTab('ml')">ML Features</button>
+                        <button class="tab-btn" onclick="showAnalysisTab('metadata')">Metadata</button>
+                        <button class="tab-btn" onclick="showAnalysisTab('advanced')">Security</button>
+                        <button class="tab-btn" onclick="showAnalysisTab('risk')">Risk Assessment</button>
+                    </div>
+                    
+                    <div id="static-analysis" class="analysis-tab-content active">
+                        <div class="analysis-grid">
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-shield-alt"></i> Permissions</h4>
+                                <div id="permissions-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-cogs"></i> Components</h4>
+                                <div id="components-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-code"></i> API Calls</h4>
+                                <div id="api-calls-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-file-code"></i> Embedded Models</h4>
+                                <div id="models-info"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="ml-analysis" class="analysis-tab-content">
+                        <div class="analysis-grid">
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-brain"></i> ML Frameworks</h4>
+                                <div id="ml-frameworks-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-signature"></i> Signatures</h4>
+                                <div id="signatures-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-weight-hanging"></i> Model Weights</h4>
+                                <div id="weights-info"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="metadata-analysis" class="analysis-tab-content">
+                        <div class="analysis-grid">
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-info-circle"></i> File Info</h4>
+                                <div id="file-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-tag"></i> Version Info</h4>
+                                <div id="version-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-user"></i> Developer Info</h4>
+                                <div id="developer-info"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="advanced-analysis-tab" class="analysis-tab-content">
+                        <div class="analysis-grid">
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-eye-slash"></i> Obfuscation</h4>
+                                <div id="obfuscation-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-download"></i> Dynamic Loading</h4>
+                                <div id="dynamic-loading-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-user-secret"></i> Evasion Techniques</h4>
+                                <div id="evasion-info"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="risk-analysis" class="analysis-tab-content">
+                        <div class="analysis-grid">
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-exclamation-triangle"></i> Risk Score</h4>
+                                <div id="risk-score-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-list"></i> Risk Factors</h4>
+                                <div id="risk-factors-info"></div>
+                            </div>
+                            <div class="analysis-card">
+                                <h4><i class="fas fa-brain"></i> AI Confidence</h4>
+                                <div id="ml-confidence-info"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -140,39 +251,39 @@
                     Analysis History
                 </h2>
                 
-                <div class="history-filters">
-                    <select id="filter-prediction" class="filter-select">
+                <div class="history-filters" style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                    <select id="filter-prediction" class="filter-select" style="padding: 0.75rem 1rem; border: 2px solid var(--border-color); border-radius: var(--border-radius); background: var(--bg-card);">
                         <option value="">All Predictions</option>
-                        <option value="modded">Modded</option>
-                        <option value="clean">Clean</option>
+                        <option value="modded">Modified</option>
+                        <option value="clean">Original</option>
                     </select>
-                    <input type="text" id="search-filename" placeholder="Search by filename..." class="search-input">
+                    <input type="text" id="search-filename" placeholder="Search by filename..." class="search-input" style="padding: 0.75rem 1rem; border: 2px solid var(--border-color); border-radius: var(--border-radius); background: var(--bg-card); flex: 1; min-width: 200px;">
                 </div>
 
-                <div class="history-table-container">
-                    <table class="history-table">
+                <div class="history-table-container" style="background: var(--bg-glass); backdrop-filter: blur(20px); border-radius: var(--border-radius-lg); padding: 2rem; border: 1px solid var(--border-color);">
+                    <table class="history-table" style="width: 100%; border-collapse: collapse;">
                         <thead>
-                            <tr>
-                                <th>Filename</th>
-                                <th>Prediction</th>
-                                <th>Confidence</th>
-                                <th>Timestamp</th>
-                                <th>Actions</th>
+                            <tr style="border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left; color: var(--text-primary); font-weight: 600;">Filename</th>
+                                <th style="padding: 1rem; text-align: left; color: var(--text-primary); font-weight: 600;">Prediction</th>
+                                <th style="padding: 1rem; text-align: left; color: var(--text-primary); font-weight: 600;">Confidence</th>
+                                <th style="padding: 1rem; text-align: left; color: var(--text-primary); font-weight: 600;">Timestamp</th>
+                                <th style="padding: 1rem; text-align: left; color: var(--text-primary); font-weight: 600;">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="history-tbody">
                             {% for item in history %}
-                            <tr class="history-row">
-                                <td>{{ item.filename }}</td>
-                                <td>
+                            <tr class="history-row" style="border-bottom: 1px solid var(--border-color); transition: var(--transition);">
+                                <td style="padding: 1rem; color: var(--text-primary);">{{ item.filename }}</td>
+                                <td style="padding: 1rem;">
                                     <span class="prediction-badge {{ item.prediction if item.prediction else 'unknown' }}">
                                         {{ item.prediction if item.prediction else 'Unknown' }}
                                     </span>
                                 </td>
-                                <td>{{ "%.2f"|format(item.confidence) if item.confidence else 'N/A' }}</td>
-                                <td>{{ item.timestamp }}</td>
-                                <td>
-                                    <button class="btn btn-sm btn-info" onclick="viewDetails('{{ item.sha256 }}')">
+                                <td style="padding: 1rem; color: var(--text-secondary);">{{ "%.2f"|format(item.confidence) if item.confidence else 'N/A' }}</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">{{ item.timestamp }}</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-secondary" onclick="viewDetails('{{ item.sha256 }}')" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
                                         <i class="fas fa-eye"></i>
                                     </button>
                                 </td>
@@ -192,20 +303,29 @@
                     Analytics & Visualizations
                 </h2>
                 
-                <div class="charts-grid">
-                    <div class="chart-container">
-                        <h3>Prediction Distribution</h3>
-                        <div id="prediction-chart"></div>
+                <div class="charts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem;">
+                    <div class="chart-container" style="background: var(--bg-glass); backdrop-filter: blur(20px); border-radius: var(--border-radius-lg); padding: 2rem; border: 1px solid var(--border-color); box-shadow: var(--shadow);">
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-chart-pie" style="color: var(--primary-color);"></i>
+                            Prediction Distribution
+                        </h3>
+                        <div id="prediction-chart" style="min-height: 300px;"></div>
                     </div>
                     
-                    <div class="chart-container">
-                        <h3>Confidence Distribution</h3>
-                        <div id="confidence-chart"></div>
+                    <div class="chart-container" style="background: var(--bg-glass); backdrop-filter: blur(20px); border-radius: var(--border-radius-lg); padding: 2rem; border: 1px solid var(--border-color); box-shadow: var(--shadow);">
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-chart-line" style="color: var(--secondary-color);"></i>
+                            Confidence Distribution
+                        </h3>
+                        <div id="confidence-chart" style="min-height: 300px;"></div>
                     </div>
                     
-                    <div class="chart-container">
-                        <h3>Risk Score Over Time</h3>
-                        <div id="time-chart"></div>
+                    <div class="chart-container" style="background: var(--bg-glass); backdrop-filter: blur(20px); border-radius: var(--border-radius-lg); padding: 2rem; border: 1px solid var(--border-color); box-shadow: var(--shadow);">
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-chart-area" style="color: var(--accent-color);"></i>
+                            Risk Score Over Time
+                        </h3>
+                        <div id="time-chart" style="min-height: 300px;"></div>
                     </div>
                 </div>
             </div>
@@ -216,7 +336,7 @@
     <div id="loading-overlay" class="loading-overlay" style="display: none;">
         <div class="loading-spinner">
             <i class="fas fa-spinner fa-spin"></i>
-            <p>Analyzing APK...</p>
+            <p>AI is analyzing your APK...</p>
         </div>
     </div>
 
@@ -224,5 +344,6 @@
     <div id="toast-container" class="toast-container"></div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='threejs-animation.js') }}"></script>
 </body>
 </html>

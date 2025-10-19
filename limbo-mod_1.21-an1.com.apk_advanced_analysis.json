@@ -1,0 +1,109 @@
+{
+  "file_info": {
+    "file_path": "limbo-mod_1.21-an1.com.apk",
+    "file_name": "limbo-mod_1.21-an1.com.apk",
+    "file_size": 100687515,
+    "file_hash": "4a4112bbb1513538d7556a6e1778ef1d2d783c6ff78704094e35c0ca9470e1b7",
+    "is_zip_valid": true
+  },
+  "static_analysis": {
+    "permissions": {
+      "total_permissions": 0,
+      "sensitive_permissions": [],
+      "sensitive_count": 0,
+      "ml_related_permissions": [],
+      "permission_combinations": []
+    },
+    "activities_services": {
+      "total_activities": 0,
+      "total_services": 0,
+      "total_receivers": 0,
+      "ml_related_components": [],
+      "background_services": []
+    },
+    "api_calls": {
+      "ml_framework_calls": {},
+      "total_ml_calls": 0,
+      "framework_detected": []
+    },
+    "embedded_models": {
+      "model_files": [],
+      "total_models": 0,
+      "model_types": {},
+      "total_model_size": 0,
+      "model_locations": []
+    },
+    "native_libraries": {
+      "total_libs": 4,
+      "ml_libs": [],
+      "lib_architectures": [
+        "arm64-v8a",
+        "arm64-v8a",
+        "armeabi-v7a",
+        "armeabi-v7a"
+      ],
+      "ml_lib_count": 0
+    },
+    "code_complexity": {
+      "estimated_classes": 50,
+      "estimated_methods": 200,
+      "has_obfuscation": false,
+      "entropy_score": 6.044972850203067,
+      "suspicious_patterns": []
+    }
+  },
+  "ml_specific_features": {
+    "model_analysis": {
+      "tflite_models": [],
+      "pytorch_models": [],
+      "onnx_models": [],
+      "model_metadata": {}
+    },
+    "signature_patterns": {
+      "tensorflow_detected": false,
+      "pytorch_detected": false,
+      "onnx_detected": false,
+      "mlkit_detected": false,
+      "custom_ml_detected": true
+    },
+    "weights_analysis": {
+      "total_weights_size": 0,
+      "compression_ratio": 0.0,
+      "sparsity_estimate": "unknown"
+    }
+  },
+  "metadata_features": {
+    "apk_size": 100687515,
+    "version_info": {},
+    "developer_info": {},
+    "package_info": {}
+  },
+  "advanced_features": {
+    "obfuscation_detection": {
+      "is_obfuscated": false,
+      "entropy_score": 6.044972850203067,
+      "method_name_patterns": [],
+      "class_name_patterns": []
+    },
+    "dynamic_loading_detection": {
+      "dex_class_loader_used": false,
+      "dynamic_file_downloads": true,
+      "runtime_model_loading": true
+    },
+    "adversarial_evasion_detection": {
+      "encrypted_payloads": false,
+      "conditional_execution": true,
+      "timing_anomalies": false,
+      "anti_analysis": true
+    }
+  },
+  "risk_assessment": {
+    "risk_score": 0.35,
+    "risk_level": "LOW",
+    "risk_factors": [
+      "Dynamic loading patterns detected",
+      "Adversarial evasion techniques detected"
+    ],
+    "ml_confidence": 0.25
+  }
+}

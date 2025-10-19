@@ -45,7 +45,7 @@ try:
     SSDEEP_AVAILABLE = True
 except ImportError:
     SSDEEP_AVAILABLE = False
-    print("Warning: ssdeep not available. Install with: pip install ssdeep")
+    print("Warning: ssdeep not available. Fuzzy hashing disabled.")
 
 class APKFeatureExtractor:
     """Extract comprehensive features from APK files for ML training."""
@@ -309,25 +309,25 @@ class APKMLTrainer:
             y_pred = model.predict(X_test_selected)
             accuracy = accuracy_score(y_test, y_pred)
             
-        # Cross-validation (skip for very small datasets)
-        if len(y_train) >= 4:
-            cv_folds = min(3, len(y_train))
-            cv_scores = cross_val_score(model, X_train_selected, y_train, cv=cv_folds)
-        else:
-            # For very small datasets, use simple train/test split
-            cv_scores = np.array([accuracy])
+            # Cross-validation (skip for very small datasets)
+            if len(y_train) >= 4:
+                cv_folds = min(3, len(y_train))
+                cv_scores = cross_val_score(model, X_train_selected, y_train, cv=cv_folds)
+            else:
+                # For very small datasets, use simple train/test split
+                cv_scores = np.array([accuracy])
+            
+            results[name] = {
+                'model': model,
+                'accuracy': accuracy,
+                'cv_mean': cv_scores.mean(),
+                'cv_std': cv_scores.std(),
+                'classification_report': classification_report(y_test, y_pred),
+                'confusion_matrix': confusion_matrix(y_test, y_pred)
+            }
+            
+            print(f"{name} - Accuracy: {accuracy:.3f}, CV: {cv_scores.mean():.3f} (+/- {cv_scores.std()*2:.3f})")
         
-        results[name] = {
-            'model': model,
-            'accuracy': accuracy,
-            'cv_mean': cv_scores.mean(),
-            'cv_std': cv_scores.std(),
-            'classification_report': classification_report(y_test, y_pred),
-            'confusion_matrix': confusion_matrix(y_test, y_pred)
-        }
-        
-        print(f"{name} - Accuracy: {accuracy:.3f}, CV: {cv_scores.mean():.3f} (+/- {cv_scores.std()*2:.3f})")
-    
         self.models = results
         return results
     

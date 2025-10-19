@@ -1,4 +1,5 @@
-// APK ML Detection Dashboard JavaScript
+// AI-Powered APK Detection Dashboard JavaScript
+// Modern, elegant interface with warm design and smooth animations
 
 class APKDashboard {
     constructor() {
@@ -143,6 +144,10 @@ class APKDashboard {
             if (result.success) {
                 this.showUploadProgress(100);
                 this.displayAnalysisResult(result.analysis);
+                
+                // Perform advanced analysis
+                await this.performAdvancedAnalysis(result.filename);
+                
                 this.showToast('APK analyzed successfully!', 'success');
                 this.refreshStats();
             } else {
@@ -288,11 +293,23 @@ class APKDashboard {
         this.showToast('Training models... This may take a few minutes.', 'info');
 
         try {
-            const response = await fetch('/train', { method: 'POST' });
+            const response = await fetch('/train', { 
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
             const result = await response.json();
 
             if (result.success) {
                 this.showToast('Models trained successfully!', 'success');
+                // Refresh stats after training
+                this.refreshStats();
             } else {
                 throw new Error(result.error || 'Training failed');
             }
@@ -329,17 +346,236 @@ class APKDashboard {
         progressContainer.style.display = 'none';
     }
 
+    async performAdvancedAnalysis(filename) {
+        try {
+            this.showToast('Performing advanced analysis...', 'info');
+            
+            const response = await fetch(`/advanced_analysis/${filename}`);
+            if (!response.ok) {
+                throw new Error(`Advanced analysis failed: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.success) {
+                this.displayAdvancedAnalysis(result.analysis);
+                this.showToast('Advanced analysis completed!', 'success');
+            } else {
+                throw new Error(result.error || 'Advanced analysis failed');
+            }
+        } catch (error) {
+            console.error('Advanced analysis error:', error);
+            this.showToast(`Advanced analysis failed: ${error.message}`, 'error');
+        }
+    }
+
+    displayAdvancedAnalysis(analysis) {
+        const advancedSection = document.getElementById('advanced-analysis');
+        advancedSection.style.display = 'block';
+
+        // Display static analysis
+        this.displayStaticAnalysis(analysis.static_analysis);
+        
+        // Display ML-specific features
+        this.displayMLAnalysis(analysis.ml_specific_features);
+        
+        // Display metadata
+        this.displayMetadataAnalysis(analysis.metadata_features);
+        
+        // Display advanced features
+        this.displayAdvancedFeatures(analysis.advanced_features);
+        
+        // Display risk assessment
+        this.displayRiskAssessment(analysis.risk_assessment);
+    }
+
+    displayStaticAnalysis(staticAnalysis) {
+        // Permissions
+        const permissions = staticAnalysis.permissions;
+        document.getElementById('permissions-info').innerHTML = `
+            <p><strong>Total Permissions:</strong> ${permissions.total_permissions}</p>
+            <p><strong>Sensitive Permissions:</strong> ${permissions.sensitive_count}</p>
+            <p><strong>ML-Related Permissions:</strong> ${permissions.ml_related_permissions.length}</p>
+            ${permissions.sensitive_permissions.length > 0 ? 
+                `<p><strong>Sensitive:</strong> ${permissions.sensitive_permissions.join(', ')}</p>` : ''}
+        `;
+
+        // Components
+        const components = staticAnalysis.activities_services;
+        document.getElementById('components-info').innerHTML = `
+            <p><strong>Activities:</strong> ${components.total_activities}</p>
+            <p><strong>Services:</strong> ${components.total_services}</p>
+            <p><strong>Receivers:</strong> ${components.total_receivers}</p>
+            ${components.ml_related_components.length > 0 ? 
+                `<p><strong>ML Components:</strong> ${components.ml_related_components.join(', ')}</p>` : ''}
+        `;
+
+        // API Calls
+        const apiCalls = staticAnalysis.api_calls;
+        document.getElementById('api-calls-info').innerHTML = `
+            <p><strong>Total ML Calls:</strong> ${apiCalls.total_ml_calls}</p>
+            <p><strong>Frameworks Detected:</strong> ${apiCalls.framework_detected.length}</p>
+            ${apiCalls.framework_detected.length > 0 ? 
+                `<p><strong>Frameworks:</strong> ${apiCalls.framework_detected.join(', ')}</p>` : ''}
+        `;
+
+        // Embedded Models
+        const models = staticAnalysis.embedded_models;
+        document.getElementById('models-info').innerHTML = `
+            <p><strong>Total Models:</strong> ${models.total_models}</p>
+            <p><strong>Total Size:</strong> ${(models.total_model_size / 1024 / 1024).toFixed(2)} MB</p>
+            ${Object.keys(models.model_types).length > 0 ? 
+                `<p><strong>Types:</strong> ${Object.entries(models.model_types).map(([type, count]) => `${type} (${count})`).join(', ')}</p>` : ''}
+        `;
+    }
+
+    displayMLAnalysis(mlAnalysis) {
+        // ML Frameworks
+        const modelAnalysis = mlAnalysis.model_analysis;
+        document.getElementById('ml-frameworks-info').innerHTML = `
+            <p><strong>TensorFlow Lite:</strong> ${modelAnalysis.tflite_models.length} models</p>
+            <p><strong>PyTorch:</strong> ${modelAnalysis.pytorch_models.length} models</p>
+            <p><strong>ONNX:</strong> ${modelAnalysis.onnx_models.length} models</p>
+        `;
+
+        // Signatures
+        const signatures = mlAnalysis.signature_patterns;
+        document.getElementById('signatures-info').innerHTML = `
+            <p><strong>TensorFlow:</strong> ${signatures.tensorflow_detected ? 'Yes' : 'No'}</p>
+            <p><strong>PyTorch:</strong> ${signatures.pytorch_detected ? 'Yes' : 'No'}</p>
+            <p><strong>ONNX:</strong> ${signatures.onnx_detected ? 'Yes' : 'No'}</p>
+            <p><strong>ML Kit:</strong> ${signatures.mlkit_detected ? 'Yes' : 'No'}</p>
+            <p><strong>Custom ML:</strong> ${signatures.custom_ml_detected ? 'Yes' : 'No'}</p>
+        `;
+
+        // Weights
+        const weights = mlAnalysis.weights_analysis;
+        document.getElementById('weights-info').innerHTML = `
+            <p><strong>Total Weights Size:</strong> ${(weights.total_weights_size / 1024 / 1024).toFixed(2)} MB</p>
+            <p><strong>Compression Ratio:</strong> ${weights.compression_ratio.toFixed(2)}</p>
+            <p><strong>Sparsity:</strong> ${weights.sparsity_estimate}</p>
+        `;
+    }
+
+    displayMetadataAnalysis(metadata) {
+        // File Info
+        const fileInfo = metadata;
+        document.getElementById('file-info').innerHTML = `
+            <p><strong>File Size:</strong> ${(fileInfo.apk_size / 1024 / 1024).toFixed(2)} MB</p>
+            <p><strong>Package:</strong> ${fileInfo.package_info.package_name || 'Unknown'}</p>
+        `;
+
+        // Version Info
+        const versionInfo = metadata.version_info;
+        document.getElementById('version-info').innerHTML = `
+            <p><strong>Version Code:</strong> ${versionInfo.version_code || 'Unknown'}</p>
+            <p><strong>Version Name:</strong> ${versionInfo.version_name || 'Unknown'}</p>
+        `;
+
+        // Developer Info
+        const developerInfo = metadata.developer_info;
+        document.getElementById('developer-info').innerHTML = `
+            <p><strong>Publisher:</strong> ${developerInfo.suspected_ml_publisher || 'Unknown'}</p>
+        `;
+    }
+
+    displayAdvancedFeatures(advancedFeatures) {
+        // Obfuscation
+        const obfuscation = advancedFeatures.obfuscation_detection;
+        document.getElementById('obfuscation-info').innerHTML = `
+            <p><strong>Obfuscated:</strong> ${obfuscation.is_obfuscated ? 'Yes' : 'No'}</p>
+            <p><strong>Entropy Score:</strong> ${obfuscation.entropy_score.toFixed(2)}</p>
+        `;
+
+        // Dynamic Loading
+        const dynamicLoading = advancedFeatures.dynamic_loading_detection;
+        document.getElementById('dynamic-loading-info').innerHTML = `
+            <p><strong>DexClassLoader:</strong> ${dynamicLoading.dex_class_loader_used ? 'Yes' : 'No'}</p>
+            <p><strong>Dynamic Downloads:</strong> ${dynamicLoading.dynamic_file_downloads ? 'Yes' : 'No'}</p>
+            <p><strong>Runtime Loading:</strong> ${dynamicLoading.runtime_model_loading ? 'Yes' : 'No'}</p>
+        `;
+
+        // Evasion Techniques
+        const evasion = advancedFeatures.adversarial_evasion_detection;
+        document.getElementById('evasion-info').innerHTML = `
+            <p><strong>Encrypted Payloads:</strong> ${evasion.encrypted_payloads ? 'Yes' : 'No'}</p>
+            <p><strong>Conditional Execution:</strong> ${evasion.conditional_execution ? 'Yes' : 'No'}</p>
+            <p><strong>Anti-Analysis:</strong> ${evasion.anti_analysis ? 'Yes' : 'No'}</p>
+        `;
+    }
+
+    displayRiskAssessment(riskAssessment) {
+        // Risk Score
+        const riskLevel = riskAssessment.risk_level;
+        const riskScore = riskAssessment.risk_score;
+        const riskColor = riskLevel === 'HIGH' ? 'danger' : riskLevel === 'MEDIUM' ? 'warning' : 'success';
+        
+        document.getElementById('risk-score-info').innerHTML = `
+            <p><strong>Risk Level:</strong> <span class="badge ${riskColor}">${riskLevel}</span></p>
+            <p><strong>Risk Score:</strong> ${(riskScore * 100).toFixed(1)}%</p>
+        `;
+
+        // Risk Factors
+        const riskFactors = riskAssessment.risk_factors;
+        document.getElementById('risk-factors-info').innerHTML = `
+            ${riskFactors.length > 0 ? 
+                `<ul>${riskFactors.map(factor => `<li>${factor}</li>`).join('')}</ul>` : 
+                '<p>No significant risk factors detected</p>'}
+        `;
+
+        // ML Confidence
+        const mlConfidence = riskAssessment.ml_confidence;
+        document.getElementById('ml-confidence-info').innerHTML = `
+            <p><strong>ML Confidence:</strong> ${(mlConfidence * 100).toFixed(1)}%</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: ${mlConfidence * 100}%"></div>
+            </div>
+        `;
+    }
+
+    showAnalysisTab(tabName) {
+        // Hide all tab contents
+        document.querySelectorAll('.analysis-tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        
+        // Remove active class from all tab buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        // Show selected tab content
+        document.getElementById(`${tabName}-analysis`).classList.add('active');
+        
+        // Add active class to clicked button
+        event.target.classList.add('active');
+    }
+
     showToast(message, type = 'info') {
         const container = document.getElementById('toast-container');
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
-        toast.textContent = message;
+        
+        // Add icon based on type
+        const icons = {
+            success: 'fas fa-check-circle',
+            error: 'fas fa-exclamation-circle',
+            warning: 'fas fa-exclamation-triangle',
+            info: 'fas fa-info-circle'
+        };
+        
+        toast.innerHTML = `
+            <i class="${icons[type] || icons.info}"></i>
+            <span>${message}</span>
+        `;
 
         container.appendChild(toast);
 
         // Auto remove after 5 seconds
         setTimeout(() => {
-            toast.remove();
+            toast.style.animation = 'slideInRight 0.3s ease reverse';
+            setTimeout(() => {
+                toast.remove();
+            }, 300);
         }, 5000);
     }
 }

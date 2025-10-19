@@ -1,0 +1,550 @@
+{
+  "file_info": {
+    "file_path": "subway-surfers-mod_3.53.4-an1.com.apk",
+    "file_name": "subway-surfers-mod_3.53.4-an1.com.apk",
+    "file_size": 210682818,
+    "file_hash": "115724020eb54a499677499382429cab78694cd1bcfa597fb9d68251a7c99d38",
+    "is_zip_valid": true
+  },
+  "static_analysis": {
+    "permissions": {
+      "total_permissions": 0,
+      "sensitive_permissions": [],
+      "sensitive_count": 0,
+      "ml_related_permissions": [],
+      "permission_combinations": []
+    },
+    "activities_services": {
+      "total_activities": 0,
+      "total_services": 0,
+      "total_receivers": 0,
+      "ml_related_components": [],
+      "background_services": []
+    },
+    "api_calls": {
+      "ml_framework_calls": {},
+      "total_ml_calls": 0,
+      "framework_detected": []
+    },
+    "embedded_models": {
+      "model_files": [
+        {
+          "filename": "assets/UnityServicesProjectConfiguration.json",
+          "size": 1003,
+          "type": ".json",
+          "location": "assets/UnityServicesProjectConfiguration.json"
+        },
+        {
+          "filename": "assets/aa/catalog.json",
+          "size": 9285214,
+          "type": ".json",
+          "location": "assets/aa/catalog.json"
+        },
+        {
+          "filename": "assets/aa/settings.json",
+          "size": 4400,
+          "type": ".json",
+          "location": "assets/aa/settings.json"
+        },
+        {
+          "filename": "assets/bin/Data/RuntimeInitializeOnLoads.json",
+          "size": 3347,
+          "type": ".json",
+          "location": "assets/bin/Data/RuntimeInitializeOnLoads.json"
+        },
+        {
+          "filename": "assets/bin/Data/ScriptingAssemblies.json",
+          "size": 7120,
+          "type": ".json",
+          "location": "assets/bin/Data/ScriptingAssemblies.json"
+        },
+        {
+          "filename": "assets/builddatas.json",
+          "size": 450,
+          "type": ".json",
+          "location": "assets/builddatas.json"
+        },
+        {
+          "filename": "assets/environments/environment_build.json",
+          "size": 854,
+          "type": ".json",
+          "location": "assets/environments/environment_build.json"
+        },
+        {
+          "filename": "assets/environments/environment_client.json",
+          "size": 479,
+          "type": ".json",
+          "location": "assets/environments/environment_client.json"
+        },
+        {
+          "filename": "assets/google-services-desktop.json",
+          "size": 1404,
+          "type": ".json",
+          "location": "assets/google-services-desktop.json"
+        },
+        {
+          "filename": "assets/settings/com.sybo.build.testlab.json",
+          "size": 1105,
+          "type": ".json",
+          "location": "assets/settings/com.sybo.build.testlab.json"
+        },
+        {
+          "filename": "assets/settings/com.sybo.helpshift.json",
+          "size": 192,
+          "type": ".json",
+          "location": "assets/settings/com.sybo.helpshift.json"
+        },
+        {
+          "filename": "assets/settings/sybo.analytics.project.json",
+          "size": 238,
+          "type": ".json",
+          "location": "assets/settings/sybo.analytics.project.json"
+        },
+        {
+          "filename": "assets/settings/sybo.google-play.json",
+          "size": 169,
+          "type": ".json",
+          "location": "assets/settings/sybo.google-play.json"
+        },
+        {
+          "filename": "assets/settings/sybo.localization.json",
+          "size": 171,
+          "type": ".json",
+          "location": "assets/settings/sybo.localization.json"
+        },
+        {
+          "filename": "assets/settings/sybo.network.connection.listener.json",
+          "size": 373,
+          "type": ".json",
+          "location": "assets/settings/sybo.network.connection.listener.json"
+        },
+        {
+          "filename": "assets/settings/sybo.tower.default.json",
+          "size": 385,
+          "type": ".json",
+          "location": "assets/settings/sybo.tower.default.json"
+        },
+        {
+          "filename": "assets/settings/theme_settings.json",
+          "size": 90,
+          "type": ".json",
+          "location": "assets/settings/theme_settings.json"
+        },
+        {
+          "filename": "assets/settings/touch-console-settings.json",
+          "size": 302,
+          "type": ".json",
+          "location": "assets/settings/touch-console-settings.json"
+        },
+        {
+          "filename": "assets/settings/ui_settings.json",
+          "size": 777,
+          "type": ".json",
+          "location": "assets/settings/ui_settings.json"
+        },
+        {
+          "filename": "assets/tower/client/manifest.json",
+          "size": 549,
+          "type": ".json",
+          "location": "assets/tower/client/manifest.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/achievements.json",
+          "size": 22958,
+          "type": ".json",
+          "location": "assets/tower/gamedata/achievements.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/adplacements.json",
+          "size": 15493,
+          "type": ".json",
+          "location": "assets/tower/gamedata/adplacements.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/assemblyevents.json",
+          "size": 3743,
+          "type": ".json",
+          "location": "assets/tower/gamedata/assemblyevents.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/boards.json",
+          "size": 91338,
+          "type": ".json",
+          "location": "assets/tower/gamedata/boards.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/calendars.json",
+          "size": 8068,
+          "type": ".json",
+          "location": "assets/tower/gamedata/calendars.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/chainoffers.json",
+          "size": 28859,
+          "type": ".json",
+          "location": "assets/tower/gamedata/chainoffers.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/challenges.json",
+          "size": 202534,
+          "type": ".json",
+          "location": "assets/tower/gamedata/challenges.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/characters.json",
+          "size": 98878,
+          "type": ".json",
+          "location": "assets/tower/gamedata/characters.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/cities.json",
+          "size": 9895,
+          "type": ".json",
+          "location": "assets/tower/gamedata/cities.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/citytours.json",
+          "size": 10001,
+          "type": ".json",
+          "location": "assets/tower/gamedata/citytours.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/collections.json",
+          "size": 12777,
+          "type": ".json",
+          "location": "assets/tower/gamedata/collections.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/gamemodes.json",
+          "size": 34765,
+          "type": ".json",
+          "location": "assets/tower/gamedata/gamemodes.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/general.json",
+          "size": 15203,
+          "type": ".json",
+          "location": "assets/tower/gamedata/general.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/hunts.json",
+          "size": 12252,
+          "type": ".json",
+          "location": "assets/tower/gamedata/hunts.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/leaderboards.json",
+          "size": 55,
+          "type": ".json",
+          "location": "assets/tower/gamedata/leaderboards.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/liveevents.json",
+          "size": 3201,
+          "type": ".json",
+          "location": "assets/tower/gamedata/liveevents.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/lootboxes.json",
+          "size": 3290,
+          "type": ".json",
+          "location": "assets/tower/gamedata/lootboxes.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/loottables.json",
+          "size": 21590,
+          "type": ".json",
+          "location": "assets/tower/gamedata/loottables.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/mailbox.json",
+          "size": 9421,
+          "type": ".json",
+          "location": "assets/tower/gamedata/mailbox.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/manifest.json",
+          "size": 3269,
+          "type": ".json",
+          "location": "assets/tower/gamedata/manifest.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/missions.json",
+          "size": 39832,
+          "type": ".json",
+          "location": "assets/tower/gamedata/missions.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/notifications.json",
+          "size": 2720,
+          "type": ".json",
+          "location": "assets/tower/gamedata/notifications.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/playerprofile.json",
+          "size": 8881,
+          "type": ".json",
+          "location": "assets/tower/gamedata/playerprofile.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/popups.json",
+          "size": 15234,
+          "type": ".json",
+          "location": "assets/tower/gamedata/popups.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/products.json",
+          "size": 528940,
+          "type": ".json",
+          "location": "assets/tower/gamedata/products.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/promotions.json",
+          "size": 55729,
+          "type": ".json",
+          "location": "assets/tower/gamedata/promotions.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/quests.json",
+          "size": 16263,
+          "type": ".json",
+          "location": "assets/tower/gamedata/quests.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/rewardedpopups.json",
+          "size": 1218,
+          "type": ".json",
+          "location": "assets/tower/gamedata/rewardedpopups.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/runconfiguration.json",
+          "size": 12905,
+          "type": ".json",
+          "location": "assets/tower/gamedata/runconfiguration.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/scheduler.json",
+          "size": 35579,
+          "type": ".json",
+          "location": "assets/tower/gamedata/scheduler.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/shop.json",
+          "size": 14033,
+          "type": ".json",
+          "location": "assets/tower/gamedata/shop.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/spawnchances.json",
+          "size": 5555,
+          "type": ".json",
+          "location": "assets/tower/gamedata/spawnchances.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/toprun.json",
+          "size": 2310,
+          "type": ".json",
+          "location": "assets/tower/gamedata/toprun.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/trophies.json",
+          "size": 274,
+          "type": ".json",
+          "location": "assets/tower/gamedata/trophies.json"
+        },
+        {
+          "filename": "assets/tower/gamedata/useringamecommunication.json",
+          "size": 8481,
+          "type": ".json",
+          "location": "assets/tower/gamedata/useringamecommunication.json"
+        },
+        {
+          "filename": "res/raw/applovin_consent_flow_unified_cmp.json",
+          "size": 2201,
+          "type": ".json",
+          "location": "res/raw/applovin_consent_flow_unified_cmp.json"
+        },
+        {
+          "filename": "res/raw/applovin_settings.json",
+          "size": 133,
+          "type": ".json",
+          "location": "res/raw/applovin_settings.json"
+        }
+      ],
+      "total_models": 57,
+      "model_types": {
+        ".json": 57
+      },
+      "total_model_size": 10666500,
+      "model_locations": [
+        "assets/UnityServicesProjectConfiguration.json",
+        "assets/aa/catalog.json",
+        "assets/aa/settings.json",
+        "assets/bin/Data/RuntimeInitializeOnLoads.json",
+        "assets/bin/Data/ScriptingAssemblies.json",
+        "assets/builddatas.json",
+        "assets/environments/environment_build.json",
+        "assets/environments/environment_client.json",
+        "assets/google-services-desktop.json",
+        "assets/settings/com.sybo.build.testlab.json",
+        "assets/settings/com.sybo.helpshift.json",
+        "assets/settings/sybo.analytics.project.json",
+        "assets/settings/sybo.google-play.json",
+        "assets/settings/sybo.localization.json",
+        "assets/settings/sybo.network.connection.listener.json",
+        "assets/settings/sybo.tower.default.json",
+        "assets/settings/theme_settings.json",
+        "assets/settings/touch-console-settings.json",
+        "assets/settings/ui_settings.json",
+        "assets/tower/client/manifest.json",
+        "assets/tower/gamedata/achievements.json",
+        "assets/tower/gamedata/adplacements.json",
+        "assets/tower/gamedata/assemblyevents.json",
+        "assets/tower/gamedata/boards.json",
+        "assets/tower/gamedata/calendars.json",
+        "assets/tower/gamedata/chainoffers.json",
+        "assets/tower/gamedata/challenges.json",
+        "assets/tower/gamedata/characters.json",
+        "assets/tower/gamedata/cities.json",
+        "assets/tower/gamedata/citytours.json",
+        "assets/tower/gamedata/collections.json",
+        "assets/tower/gamedata/gamemodes.json",
+        "assets/tower/gamedata/general.json",
+        "assets/tower/gamedata/hunts.json",
+        "assets/tower/gamedata/leaderboards.json",
+        "assets/tower/gamedata/liveevents.json",
+        "assets/tower/gamedata/lootboxes.json",
+        "assets/tower/gamedata/loottables.json",
+        "assets/tower/gamedata/mailbox.json",
+        "assets/tower/gamedata/manifest.json",
+        "assets/tower/gamedata/missions.json",
+        "assets/tower/gamedata/notifications.json",
+        "assets/tower/gamedata/playerprofile.json",
+        "assets/tower/gamedata/popups.json",
+        "assets/tower/gamedata/products.json",
+        "assets/tower/gamedata/promotions.json",
+        "assets/tower/gamedata/quests.json",
+        "assets/tower/gamedata/rewardedpopups.json",
+        "assets/tower/gamedata/runconfiguration.json",
+        "assets/tower/gamedata/scheduler.json",
+        "assets/tower/gamedata/shop.json",
+        "assets/tower/gamedata/spawnchances.json",
+        "assets/tower/gamedata/toprun.json",
+        "assets/tower/gamedata/trophies.json",
+        "assets/tower/gamedata/useringamecommunication.json",
+        "res/raw/applovin_consent_flow_unified_cmp.json",
+        "res/raw/applovin_settings.json"
+      ]
+    },
+    "native_libraries": {
+      "total_libs": 30,
+      "ml_libs": [],
+      "lib_architectures": [
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "ml_lib_count": 0
+    },
+    "code_complexity": {
+      "estimated_classes": 400,
+      "estimated_methods": 1600,
+      "has_obfuscation": false,
+      "entropy_score": 6.263610657951508,
+      "suspicious_patterns": [
+        "Encryption detected",
+        "Dynamic loading detected",
+        "Encryption detected",
+        "Dynamic loading detected",
+        "Encryption detected",
+        "Dynamic loading detected",
+        "Encryption detected",
+        "Encryption detected",
+        "Encryption detected",
+        "Encryption detected"
+      ]
+    }
+  },
+  "ml_specific_features": {
+    "model_analysis": {
+      "tflite_models": [],
+      "pytorch_models": [],
+      "onnx_models": [],
+      "model_metadata": {}
+    },
+    "signature_patterns": {
+      "tensorflow_detected": false,
+      "pytorch_detected": false,
+      "onnx_detected": true,
+      "mlkit_detected": false,
+      "custom_ml_detected": true
+    },
+    "weights_analysis": {
+      "total_weights_size": 10666500,
+      "compression_ratio": 0.1784625806306538,
+      "sparsity_estimate": "unknown"
+    }
+  },
+  "metadata_features": {
+    "apk_size": 210682818,
+    "version_info": {},
+    "developer_info": {},
+    "package_info": {}
+  },
+  "advanced_features": {
+    "obfuscation_detection": {
+      "is_obfuscated": false,
+      "entropy_score": 6.263610657951508,
+      "method_name_patterns": [],
+      "class_name_patterns": []
+    },
+    "dynamic_loading_detection": {
+      "dex_class_loader_used": true,
+      "dynamic_file_downloads": true,
+      "runtime_model_loading": true
+    },
+    "adversarial_evasion_detection": {
+      "encrypted_payloads": true,
+      "conditional_execution": true,
+      "timing_anomalies": false,
+      "anti_analysis": true
+    }
+  },
+  "risk_assessment": {
+    "risk_score": 0.45,
+    "risk_level": "MEDIUM",
+    "risk_factors": [
+      "Multiple embedded ML models",
+      "Dynamic loading patterns detected",
+      "Adversarial evasion techniques detected"
+    ],
+    "ml_confidence": 0.5
+  }
+}

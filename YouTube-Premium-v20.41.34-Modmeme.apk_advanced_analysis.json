@@ -1,0 +1,457 @@
+{
+  "file_info": {
+    "file_path": "YouTube-Premium-v20.41.34-Modmeme.apk",
+    "file_name": "YouTube-Premium-v20.41.34-Modmeme.apk",
+    "file_size": 326703228,
+    "file_hash": "b04c05ea9f641c009f603971a41a511f41afd2c7d8ce4e6c030c5e6f40140c49",
+    "is_zip_valid": true
+  },
+  "static_analysis": {
+    "permissions": {
+      "total_permissions": 0,
+      "sensitive_permissions": [],
+      "sensitive_count": 0,
+      "ml_related_permissions": [],
+      "permission_combinations": []
+    },
+    "activities_services": {
+      "total_activities": 0,
+      "total_services": 0,
+      "total_receivers": 0,
+      "ml_related_components": [],
+      "background_services": []
+    },
+    "api_calls": {
+      "ml_framework_calls": {},
+      "total_ml_calls": 0,
+      "framework_detected": []
+    },
+    "embedded_models": {
+      "model_files": [
+        {
+          "filename": "assets/ad-viewer/mainjs.json",
+          "size": 171524,
+          "type": ".json",
+          "location": "assets/ad-viewer/mainjs.json"
+        },
+        {
+          "filename": "res/raw/background_dark.json",
+          "size": 6086,
+          "type": ".json",
+          "location": "res/raw/background_dark.json"
+        },
+        {
+          "filename": "res/raw/background_light.json",
+          "size": 6047,
+          "type": ".json",
+          "location": "res/raw/background_light.json"
+        },
+        {
+          "filename": "res/raw/background_shimmer_lottie.json",
+          "size": 10230,
+          "type": ".json",
+          "location": "res/raw/background_shimmer_lottie.json"
+        },
+        {
+          "filename": "res/raw/build_data.pb",
+          "size": 62,
+          "type": ".pb",
+          "location": "res/raw/build_data.pb"
+        },
+        {
+          "filename": "res/raw/button_dark.json",
+          "size": 11567,
+          "type": ".json",
+          "location": "res/raw/button_dark.json"
+        },
+        {
+          "filename": "res/raw/button_error_dark.json",
+          "size": 5441,
+          "type": ".json",
+          "location": "res/raw/button_error_dark.json"
+        },
+        {
+          "filename": "res/raw/button_error_light.json",
+          "size": 5280,
+          "type": ".json",
+          "location": "res/raw/button_error_light.json"
+        },
+        {
+          "filename": "res/raw/button_light.json",
+          "size": 11567,
+          "type": ".json",
+          "location": "res/raw/button_light.json"
+        },
+        {
+          "filename": "res/raw/confetti.json",
+          "size": 160774,
+          "type": ".json",
+          "location": "res/raw/confetti.json"
+        },
+        {
+          "filename": "res/raw/crop.json",
+          "size": 6584,
+          "type": ".json",
+          "location": "res/raw/crop.json"
+        },
+        {
+          "filename": "res/raw/duration_button_indicator.json",
+          "size": 1404,
+          "type": ".json",
+          "location": "res/raw/duration_button_indicator.json"
+        },
+        {
+          "filename": "res/raw/hide_pause_button.json",
+          "size": 3918,
+          "type": ".json",
+          "location": "res/raw/hide_pause_button.json"
+        },
+        {
+          "filename": "res/raw/ic_offline_arrow_lottie.json",
+          "size": 4670,
+          "type": ".json",
+          "location": "res/raw/ic_offline_arrow_lottie.json"
+        },
+        {
+          "filename": "res/raw/incognito_lottie_animation.json",
+          "size": 8592,
+          "type": ".json",
+          "location": "res/raw/incognito_lottie_animation.json"
+        },
+        {
+          "filename": "res/raw/lazy_loader_rhs.json",
+          "size": 11207,
+          "type": ".json",
+          "location": "res/raw/lazy_loader_rhs.json"
+        },
+        {
+          "filename": "res/raw/lazy_loader_rhs_large_avatar.json",
+          "size": 14217,
+          "type": ".json",
+          "location": "res/raw/lazy_loader_rhs_large_avatar.json"
+        },
+        {
+          "filename": "res/raw/like_tap_feedback.json",
+          "size": 22235,
+          "type": ".json",
+          "location": "res/raw/like_tap_feedback.json"
+        },
+        {
+          "filename": "res/raw/like_tap_feedback_cairo.json",
+          "size": 14689,
+          "type": ".json",
+          "location": "res/raw/like_tap_feedback_cairo.json"
+        },
+        {
+          "filename": "res/raw/like_tap_feedback_heart.json",
+          "size": 18963,
+          "type": ".json",
+          "location": "res/raw/like_tap_feedback_heart.json"
+        },
+        {
+          "filename": "res/raw/like_tap_feedback_heart_tint.json",
+          "size": 19030,
+          "type": ".json",
+          "location": "res/raw/like_tap_feedback_heart_tint.json"
+        },
+        {
+          "filename": "res/raw/like_tap_feedback_hidden.json",
+          "size": 139,
+          "type": ".json",
+          "location": "res/raw/like_tap_feedback_hidden.json"
+        },
+        {
+          "filename": "res/raw/loading_spinner_grey.json",
+          "size": 3614,
+          "type": ".json",
+          "location": "res/raw/loading_spinner_grey.json"
+        },
+        {
+          "filename": "res/raw/music_sound_wave_playing.json",
+          "size": 15756,
+          "type": ".json",
+          "location": "res/raw/music_sound_wave_playing.json"
+        },
+        {
+          "filename": "res/raw/pause_tap_feedback.json",
+          "size": 4123,
+          "type": ".json",
+          "location": "res/raw/pause_tap_feedback.json"
+        },
+        {
+          "filename": "res/raw/pause_tap_feedback_hidden.json",
+          "size": 4788,
+          "type": ".json",
+          "location": "res/raw/pause_tap_feedback_hidden.json"
+        },
+        {
+          "filename": "res/raw/play_tap_feedback.json",
+          "size": 3297,
+          "type": ".json",
+          "location": "res/raw/play_tap_feedback.json"
+        },
+        {
+          "filename": "res/raw/play_tap_feedback_hidden.json",
+          "size": 3631,
+          "type": ".json",
+          "location": "res/raw/play_tap_feedback_hidden.json"
+        },
+        {
+          "filename": "res/raw/post_creation_poll_quick_start_button.json",
+          "size": 4824,
+          "type": ".json",
+          "location": "res/raw/post_creation_poll_quick_start_button.json"
+        },
+        {
+          "filename": "res/raw/post_creation_quiz_quick_start_button.json",
+          "size": 4762,
+          "type": ".json",
+          "location": "res/raw/post_creation_quiz_quick_start_button.json"
+        },
+        {
+          "filename": "res/raw/post_creation_text_quick_start_button.json",
+          "size": 6951,
+          "type": ".json",
+          "location": "res/raw/post_creation_text_quick_start_button.json"
+        },
+        {
+          "filename": "res/raw/pulse_dark.json",
+          "size": 8749,
+          "type": ".json",
+          "location": "res/raw/pulse_dark.json"
+        },
+        {
+          "filename": "res/raw/pulse_light.json",
+          "size": 8749,
+          "type": ".json",
+          "location": "res/raw/pulse_light.json"
+        },
+        {
+          "filename": "res/raw/ring_dark.json",
+          "size": 8201,
+          "type": ".json",
+          "location": "res/raw/ring_dark.json"
+        },
+        {
+          "filename": "res/raw/ring_light.json",
+          "size": 8203,
+          "type": ".json",
+          "location": "res/raw/ring_light.json"
+        },
+        {
+          "filename": "res/raw/seek_anim.json",
+          "size": 2781,
+          "type": ".json",
+          "location": "res/raw/seek_anim.json"
+        },
+        {
+          "filename": "res/raw/show_play_button.json",
+          "size": 2626,
+          "type": ".json",
+          "location": "res/raw/show_play_button.json"
+        },
+        {
+          "filename": "res/raw/startup_animation_dark.json",
+          "size": 9696,
+          "type": ".json",
+          "location": "res/raw/startup_animation_dark.json"
+        },
+        {
+          "filename": "res/raw/startup_animation_light.json",
+          "size": 9795,
+          "type": ".json",
+          "location": "res/raw/startup_animation_light.json"
+        },
+        {
+          "filename": "res/raw/swipe_vertical_edu_blob.json",
+          "size": 7142,
+          "type": ".json",
+          "location": "res/raw/swipe_vertical_edu_blob.json"
+        },
+        {
+          "filename": "res/raw/swipe_vertical_edu_hand.json",
+          "size": 6627,
+          "type": ".json",
+          "location": "res/raw/swipe_vertical_edu_hand.json"
+        }
+      ],
+      "total_models": 41,
+      "model_types": {
+        ".json": 40,
+        ".pb": 1
+      },
+      "total_model_size": 638541,
+      "model_locations": [
+        "assets/ad-viewer/mainjs.json",
+        "res/raw/background_dark.json",
+        "res/raw/background_light.json",
+        "res/raw/background_shimmer_lottie.json",
+        "res/raw/build_data.pb",
+        "res/raw/button_dark.json",
+        "res/raw/button_error_dark.json",
+        "res/raw/button_error_light.json",
+        "res/raw/button_light.json",
+        "res/raw/confetti.json",
+        "res/raw/crop.json",
+        "res/raw/duration_button_indicator.json",
+        "res/raw/hide_pause_button.json",
+        "res/raw/ic_offline_arrow_lottie.json",
+        "res/raw/incognito_lottie_animation.json",
+        "res/raw/lazy_loader_rhs.json",
+        "res/raw/lazy_loader_rhs_large_avatar.json",
+        "res/raw/like_tap_feedback.json",
+        "res/raw/like_tap_feedback_cairo.json",
+        "res/raw/like_tap_feedback_heart.json",
+        "res/raw/like_tap_feedback_heart_tint.json",
+        "res/raw/like_tap_feedback_hidden.json",
+        "res/raw/loading_spinner_grey.json",
+        "res/raw/music_sound_wave_playing.json",
+        "res/raw/pause_tap_feedback.json",
+        "res/raw/pause_tap_feedback_hidden.json",
+        "res/raw/play_tap_feedback.json",
+        "res/raw/play_tap_feedback_hidden.json",
+        "res/raw/post_creation_poll_quick_start_button.json",
+        "res/raw/post_creation_quiz_quick_start_button.json",
+        "res/raw/post_creation_text_quick_start_button.json",
+        "res/raw/pulse_dark.json",
+        "res/raw/pulse_light.json",
+        "res/raw/ring_dark.json",
+        "res/raw/ring_light.json",
+        "res/raw/seek_anim.json",
+        "res/raw/show_play_button.json",
+        "res/raw/startup_animation_dark.json",
+        "res/raw/startup_animation_light.json",
+        "res/raw/swipe_vertical_edu_blob.json",
+        "res/raw/swipe_vertical_edu_hand.json"
+      ]
+    },
+    "native_libraries": {
+      "total_libs": 47,
+      "ml_libs": [],
+      "lib_architectures": [
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a",
+        "armeabi-v7a"
+      ],
+      "ml_lib_count": 0
+    },
+    "code_complexity": {
+      "estimated_classes": 500,
+      "estimated_methods": 2000,
+      "has_obfuscation": false,
+      "entropy_score": 6.056734796831511,
+      "suspicious_patterns": [
+        "Encryption detected",
+        "Encryption detected",
+        "Dynamic loading detected",
+        "Encryption detected",
+        "Dynamic loading detected",
+        "Encryption detected",
+        "Dynamic loading detected",
+        "Encryption detected",
+        "Encryption detected",
+        "Encryption detected",
+        "Encryption detected"
+      ]
+    }
+  },
+  "ml_specific_features": {
+    "model_analysis": {
+      "tflite_models": [],
+      "pytorch_models": [],
+      "onnx_models": [],
+      "model_metadata": {}
+    },
+    "signature_patterns": {
+      "tensorflow_detected": false,
+      "pytorch_detected": false,
+      "onnx_detected": false,
+      "mlkit_detected": true,
+      "custom_ml_detected": true
+    },
+    "weights_analysis": {
+      "total_weights_size": 638541,
+      "compression_ratio": 0.014852686626155203,
+      "sparsity_estimate": "unknown"
+    }
+  },
+  "metadata_features": {
+    "apk_size": 326703228,
+    "version_info": {},
+    "developer_info": {},
+    "package_info": {}
+  },
+  "advanced_features": {
+    "obfuscation_detection": {
+      "is_obfuscated": false,
+      "entropy_score": 6.056734796831511,
+      "method_name_patterns": [],
+      "class_name_patterns": []
+    },
+    "dynamic_loading_detection": {
+      "dex_class_loader_used": true,
+      "dynamic_file_downloads": true,
+      "runtime_model_loading": true
+    },
+    "adversarial_evasion_detection": {
+      "encrypted_payloads": true,
+      "conditional_execution": true,
+      "timing_anomalies": false,
+      "anti_analysis": true
+    }
+  },
+  "risk_assessment": {
+    "risk_score": 0.45,
+    "risk_level": "MEDIUM",
+    "risk_factors": [
+      "Multiple embedded ML models",
+      "Dynamic loading patterns detected",
+      "Adversarial evasion techniques detected"
+    ],
+    "ml_confidence": 0.5
+  }
+}

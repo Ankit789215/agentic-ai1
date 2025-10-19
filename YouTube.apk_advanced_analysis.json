@@ -1,0 +1,512 @@
+{
+  "file_info": {
+    "file_path": "YouTube.apk",
+    "file_name": "YouTube.apk",
+    "file_size": 107544397,
+    "file_hash": "740b0348ac3813039d2801f1e5c861f3946b8ba42b39281fe1bab640b8b013d4",
+    "is_zip_valid": true
+  },
+  "static_analysis": {
+    "permissions": {
+      "total_permissions": 0,
+      "sensitive_permissions": [],
+      "sensitive_count": 0,
+      "ml_related_permissions": [],
+      "permission_combinations": []
+    },
+    "activities_services": {
+      "total_activities": 0,
+      "total_services": 0,
+      "total_receivers": 0,
+      "ml_related_components": [],
+      "background_services": []
+    },
+    "api_calls": {
+      "ml_framework_calls": {
+        "ml_kit": [
+          "com.google.mlkit.common"
+        ]
+      },
+      "total_ml_calls": 1,
+      "framework_detected": [
+        "ml_kit"
+      ]
+    },
+    "embedded_models": {
+      "model_files": [
+        {
+          "filename": "res/-S0.json",
+          "size": 8749,
+          "type": ".json",
+          "location": "res/-S0.json"
+        },
+        {
+          "filename": "res/0RE.json",
+          "size": 9552,
+          "type": ".json",
+          "location": "res/0RE.json"
+        },
+        {
+          "filename": "res/0aH.json",
+          "size": 14217,
+          "type": ".json",
+          "location": "res/0aH.json"
+        },
+        {
+          "filename": "res/4gM.json",
+          "size": 11567,
+          "type": ".json",
+          "location": "res/4gM.json"
+        },
+        {
+          "filename": "res/5Oy.json",
+          "size": 4787,
+          "type": ".json",
+          "location": "res/5Oy.json"
+        },
+        {
+          "filename": "res/5ty.json",
+          "size": 9795,
+          "type": ".json",
+          "location": "res/5ty.json"
+        },
+        {
+          "filename": "res/6QH.json",
+          "size": 6047,
+          "type": ".json",
+          "location": "res/6QH.json"
+        },
+        {
+          "filename": "res/6g7.json",
+          "size": 22235,
+          "type": ".json",
+          "location": "res/6g7.json"
+        },
+        {
+          "filename": "res/AEZ.json",
+          "size": 8592,
+          "type": ".json",
+          "location": "res/AEZ.json"
+        },
+        {
+          "filename": "res/B-M.json",
+          "size": 6627,
+          "type": ".json",
+          "location": "res/B-M.json"
+        },
+        {
+          "filename": "res/B1V.json",
+          "size": 14689,
+          "type": ".json",
+          "location": "res/B1V.json"
+        },
+        {
+          "filename": "res/Bnk.json",
+          "size": 160774,
+          "type": ".json",
+          "location": "res/Bnk.json"
+        },
+        {
+          "filename": "res/D1n.json",
+          "size": 9542,
+          "type": ".json",
+          "location": "res/D1n.json"
+        },
+        {
+          "filename": "res/D2V.json",
+          "size": 10230,
+          "type": ".json",
+          "location": "res/D2V.json"
+        },
+        {
+          "filename": "res/Ddf.json",
+          "size": 3297,
+          "type": ".json",
+          "location": "res/Ddf.json"
+        },
+        {
+          "filename": "res/Flm.json",
+          "size": 6086,
+          "type": ".json",
+          "location": "res/Flm.json"
+        },
+        {
+          "filename": "res/Gf5.json",
+          "size": 2626,
+          "type": ".json",
+          "location": "res/Gf5.json"
+        },
+        {
+          "filename": "res/GhX.json",
+          "size": 6951,
+          "type": ".json",
+          "location": "res/GhX.json"
+        },
+        {
+          "filename": "res/J-B.json",
+          "size": 3918,
+          "type": ".json",
+          "location": "res/J-B.json"
+        },
+        {
+          "filename": "res/JKb.json",
+          "size": 4790,
+          "type": ".json",
+          "location": "res/JKb.json"
+        },
+        {
+          "filename": "res/MwV.json",
+          "size": 5280,
+          "type": ".json",
+          "location": "res/MwV.json"
+        },
+        {
+          "filename": "res/NFA.json",
+          "size": 9655,
+          "type": ".json",
+          "location": "res/NFA.json"
+        },
+        {
+          "filename": "res/OZv.json",
+          "size": 9697,
+          "type": ".json",
+          "location": "res/OZv.json"
+        },
+        {
+          "filename": "res/Os4.json",
+          "size": 8203,
+          "type": ".json",
+          "location": "res/Os4.json"
+        },
+        {
+          "filename": "res/S3o.json",
+          "size": 8749,
+          "type": ".json",
+          "location": "res/S3o.json"
+        },
+        {
+          "filename": "res/THy.json",
+          "size": 9696,
+          "type": ".json",
+          "location": "res/THy.json"
+        },
+        {
+          "filename": "res/T_N.json",
+          "size": 3614,
+          "type": ".json",
+          "location": "res/T_N.json"
+        },
+        {
+          "filename": "res/Ton.json",
+          "size": 18963,
+          "type": ".json",
+          "location": "res/Ton.json"
+        },
+        {
+          "filename": "res/Ubr.json",
+          "size": 11567,
+          "type": ".json",
+          "location": "res/Ubr.json"
+        },
+        {
+          "filename": "res/V8r.json",
+          "size": 15756,
+          "type": ".json",
+          "location": "res/V8r.json"
+        },
+        {
+          "filename": "res/Y86.json",
+          "size": 9650,
+          "type": ".json",
+          "location": "res/Y86.json"
+        },
+        {
+          "filename": "res/YA3.pb",
+          "size": 62,
+          "type": ".pb",
+          "location": "res/YA3.pb"
+        },
+        {
+          "filename": "res/ZG2.json",
+          "size": 8201,
+          "type": ".json",
+          "location": "res/ZG2.json"
+        },
+        {
+          "filename": "res/aM3.json",
+          "size": 4790,
+          "type": ".json",
+          "location": "res/aM3.json"
+        },
+        {
+          "filename": "res/bq6.json",
+          "size": 9569,
+          "type": ".json",
+          "location": "res/bq6.json"
+        },
+        {
+          "filename": "res/eHx.json",
+          "size": 2781,
+          "type": ".json",
+          "location": "res/eHx.json"
+        },
+        {
+          "filename": "res/glh.json",
+          "size": 9445,
+          "type": ".json",
+          "location": "res/glh.json"
+        },
+        {
+          "filename": "res/hc2.json",
+          "size": 9667,
+          "type": ".json",
+          "location": "res/hc2.json"
+        },
+        {
+          "filename": "res/kZ6.json",
+          "size": 4787,
+          "type": ".json",
+          "location": "res/kZ6.json"
+        },
+        {
+          "filename": "res/nGR.json",
+          "size": 9427,
+          "type": ".json",
+          "location": "res/nGR.json"
+        },
+        {
+          "filename": "res/tP5.json",
+          "size": 9599,
+          "type": ".json",
+          "location": "res/tP5.json"
+        },
+        {
+          "filename": "res/tir.json",
+          "size": 4762,
+          "type": ".json",
+          "location": "res/tir.json"
+        },
+        {
+          "filename": "res/tnl.json",
+          "size": 4824,
+          "type": ".json",
+          "location": "res/tnl.json"
+        },
+        {
+          "filename": "res/ucU.json",
+          "size": 4670,
+          "type": ".json",
+          "location": "res/ucU.json"
+        },
+        {
+          "filename": "res/vn0.json",
+          "size": 7142,
+          "type": ".json",
+          "location": "res/vn0.json"
+        },
+        {
+          "filename": "res/vre.json",
+          "size": 6584,
+          "type": ".json",
+          "location": "res/vre.json"
+        },
+        {
+          "filename": "res/vsO.json",
+          "size": 5441,
+          "type": ".json",
+          "location": "res/vsO.json"
+        },
+        {
+          "filename": "res/wAS.json",
+          "size": 9525,
+          "type": ".json",
+          "location": "res/wAS.json"
+        },
+        {
+          "filename": "res/wcC.json",
+          "size": 9557,
+          "type": ".json",
+          "location": "res/wcC.json"
+        },
+        {
+          "filename": "res/y3v.json",
+          "size": 11207,
+          "type": ".json",
+          "location": "res/y3v.json"
+        },
+        {
+          "filename": "res/zJa.json",
+          "size": 4123,
+          "type": ".json",
+          "location": "res/zJa.json"
+        }
+      ],
+      "total_models": 51,
+      "model_types": {
+        ".json": 50,
+        ".pb": 1
+      },
+      "total_model_size": 572064,
+      "model_locations": [
+        "res/-S0.json",
+        "res/0RE.json",
+        "res/0aH.json",
+        "res/4gM.json",
+        "res/5Oy.json",
+        "res/5ty.json",
+        "res/6QH.json",
+        "res/6g7.json",
+        "res/AEZ.json",
+        "res/B-M.json",
+        "res/B1V.json",
+        "res/Bnk.json",
+        "res/D1n.json",
+        "res/D2V.json",
+        "res/Ddf.json",
+        "res/Flm.json",
+        "res/Gf5.json",
+        "res/GhX.json",
+        "res/J-B.json",
+        "res/JKb.json",
+        "res/MwV.json",
+        "res/NFA.json",
+        "res/OZv.json",
+        "res/Os4.json",
+        "res/S3o.json",
+        "res/THy.json",
+        "res/T_N.json",
+        "res/Ton.json",
+        "res/Ubr.json",
+        "res/V8r.json",
+        "res/Y86.json",
+        "res/YA3.pb",
+        "res/ZG2.json",
+        "res/aM3.json",
+        "res/bq6.json",
+        "res/eHx.json",
+        "res/glh.json",
+        "res/hc2.json",
+        "res/kZ6.json",
+        "res/nGR.json",
+        "res/tP5.json",
+        "res/tir.json",
+        "res/tnl.json",
+        "res/ucU.json",
+        "res/vn0.json",
+        "res/vre.json",
+        "res/vsO.json",
+        "res/wAS.json",
+        "res/wcC.json",
+        "res/y3v.json",
+        "res/zJa.json"
+      ]
+    },
+    "native_libraries": {
+      "total_libs": 27,
+      "ml_libs": [],
+      "lib_architectures": [
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a",
+        "arm64-v8a"
+      ],
+      "ml_lib_count": 0
+    },
+    "code_complexity": {
+      "estimated_classes": 350,
+      "estimated_methods": 1400,
+      "has_obfuscation": false,
+      "entropy_score": 6.247219784989466,
+      "suspicious_patterns": [
+        "Dynamic loading detected",
+        "Encryption detected",
+        "Dynamic loading detected",
+        "Encryption detected",
+        "Encryption detected",
+        "Dynamic loading detected",
+        "Encryption detected",
+        "Encryption detected",
+        "Dynamic loading detected",
+        "Encryption detected"
+      ]
+    }
+  },
+  "ml_specific_features": {
+    "model_analysis": {
+      "tflite_models": [],
+      "pytorch_models": [],
+      "onnx_models": [],
+      "model_metadata": {}
+    },
+    "signature_patterns": {
+      "tensorflow_detected": false,
+      "pytorch_detected": false,
+      "onnx_detected": false,
+      "mlkit_detected": true,
+      "custom_ml_detected": true
+    },
+    "weights_analysis": {
+      "total_weights_size": 572064,
+      "compression_ratio": 0.010697308708639705,
+      "sparsity_estimate": "unknown"
+    }
+  },
+  "metadata_features": {
+    "apk_size": 107544397,
+    "version_info": {},
+    "developer_info": {},
+    "package_info": {}
+  },
+  "advanced_features": {
+    "obfuscation_detection": {
+      "is_obfuscated": false,
+      "entropy_score": 6.247219784989466,
+      "method_name_patterns": [],
+      "class_name_patterns": []
+    },
+    "dynamic_loading_detection": {
+      "dex_class_loader_used": true,
+      "dynamic_file_downloads": true,
+      "runtime_model_loading": true
+    },
+    "adversarial_evasion_detection": {
+      "encrypted_payloads": true,
+      "conditional_execution": true,
+      "timing_anomalies": false,
+      "anti_analysis": true
+    }
+  },
+  "risk_assessment": {
+    "risk_score": 0.45,
+    "risk_level": "MEDIUM",
+    "risk_factors": [
+      "Multiple embedded ML models",
+      "Dynamic loading patterns detected",
+      "Adversarial evasion techniques detected"
+    ],
+    "ml_confidence": 0.75
+  }
+}

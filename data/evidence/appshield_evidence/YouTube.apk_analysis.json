@@ -1,0 +1,11 @@
+{
+  "filename": "YouTube.apk",
+  "timestamp": "2025-10-19 12:25:49",
+  "prediction": "modded",
+  "confidence": 0.5195343062153154,
+  "probabilities": {
+    "modded": 0.5195343062153154,
+    "original": 0.4804656937846846
+  },
+  "filepath": "uploads\\YouTube.apk"
+}
