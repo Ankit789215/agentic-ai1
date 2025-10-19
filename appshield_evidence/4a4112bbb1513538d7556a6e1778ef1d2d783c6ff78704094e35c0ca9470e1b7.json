@@ -1,0 +1,12 @@
+{
+  "suspect": "limbo-mod_1.21-an1.com.apk",
+  "sha256": "4a4112bbb1513538d7556a6e1778ef1d2d783c6ff78704094e35c0ca9470e1b7",
+  "time": "2025-10-18 21:09:27",
+  "indicators": [
+    "no_certificate",
+    "fuzzy_0"
+  ],
+  "is_cracked": false,
+  "cert_fingerprint": null,
+  "fuzzy_similarity": 0
+}

@@ -1,0 +1,12 @@
+{
+  "suspect": "YouTube.apk",
+  "sha256": "740b0348ac3813039d2801f1e5c861f3946b8ba42b39281fe1bab640b8b013d4",
+  "time": "2025-10-18 21:09:28",
+  "indicators": [
+    "no_certificate",
+    "fuzzy_0"
+  ],
+  "is_cracked": false,
+  "cert_fingerprint": null,
+  "fuzzy_similarity": 0
+}

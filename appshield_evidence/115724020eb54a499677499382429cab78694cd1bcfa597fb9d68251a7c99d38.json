@@ -1,0 +1,12 @@
+{
+  "suspect": "subway-surfers-mod_3.53.4-an1.com.apk",
+  "sha256": "115724020eb54a499677499382429cab78694cd1bcfa597fb9d68251a7c99d38",
+  "time": "2025-10-18 21:09:29",
+  "indicators": [
+    "no_certificate",
+    "fuzzy_0"
+  ],
+  "is_cracked": false,
+  "cert_fingerprint": null,
+  "fuzzy_similarity": 0
+}

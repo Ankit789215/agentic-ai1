@@ -1,0 +1,12 @@
+{
+  "suspect": "YouTube-Premium-v20.41.34-Modmeme.apk",
+  "sha256": "b04c05ea9f641c009f603971a41a511f41afd2c7d8ce4e6c030c5e6f40140c49",
+  "time": "2025-10-18 21:09:30",
+  "indicators": [
+    "no_certificate",
+    "fuzzy_0"
+  ],
+  "is_cracked": false,
+  "cert_fingerprint": null,
+  "fuzzy_similarity": 0
+}
