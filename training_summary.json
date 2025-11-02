@@ -1,10 +1,10 @@
 {
-  "training_time": 1.3682894706726074,
+  "training_time": 1.9742660522460938,
   "total_files": 8,
   "original_files": 1,
   "modded_files": 7,
   "feature_count": 5,
-  "extraction_time": 9.107020139694214,
+  "extraction_time": 10.354870796203613,
   "best_model": "RandomForest",
   "best_accuracy": 1.0,
   "model_results": {

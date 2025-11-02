@@ -30,13 +30,93 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = 'apk-ml-detection-2024'
 app.config['MAX_CONTENT_LENGTH'] = 500 * 1024 * 1024  # 500MB max file size
 
-# Configure upload folder
-UPLOAD_FOLDER = 'uploads'
+# Configure upload folder and evidence directory
+UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uploads')
+EVIDENCE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'appshield_evidence')
 ALLOWED_EXTENSIONS = {'apk'}
-app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
-# Create upload folder if it doesn't exist
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+app.config['EVIDENCE_DIR'] = EVIDENCE_DIR
+
+# Create required directories
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+os.makedirs(EVIDENCE_DIR, exist_ok=True)
+
+def run_apk_analysis(filepath, filename, user_ip, user_agent):
+    """Run comprehensive APK analysis"""
+    # Get file size for security validation
+    file_size = os.path.getsize(filepath)
+    
+    # Comprehensive security validation
+    security_validation = validate_upload_security(filepath, file_size, user_ip, user_agent)
+    
+    if not security_validation['is_valid']:
+        # Remove the file if validation failed
+        os.remove(filepath)
+        return {
+            'error': 'Security validation failed',
+            'details': security_validation['errors'],
+            'risk_level': security_validation['risk_level']
+        }, 400
+    
+    try:
+        # Initialize ML trainer and load models
+        trainer = APKMLTrainer()
+        if not trainer.load_models():
+            os.remove(filepath)
+            return {
+                'error': 'ML models not found',
+                'message': 'Please train the models first'
+            }, 500
+        
+        # Get available models
+        available_models = get_available_models()
+        if not available_models:
+            os.remove(filepath)
+            return {
+                'error': 'No ML models available',
+                'message': 'Please train the models first'
+            }, 500
+        
+        # Use first available model
+        model_name = available_models[0]
+        result = trainer.predict(filepath, model_name)
+        
+        if not result:
+            os.remove(filepath)
+            return {
+                'error': 'Analysis failed',
+                'message': 'APK analysis did not return a result'
+            }, 500
+        
+        # Save analysis result with security information
+        analysis_data = {
+            'filename': filename,
+            'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'),
+            'prediction': result['prediction'],
+            'confidence': result['confidence'],
+            'probabilities': result['probability'],
+            'filepath': filepath,
+            'security': {
+                'risk_level': security_validation['risk_level'],
+                'warnings': security_validation['warnings'],
+                'security_flags': security_validation['security_flags']
+            }
+        }
+        
+        # Save to evidence directory
+        evidence_file = os.path.join(EVIDENCE_DIR, f"{filename}_analysis.json")
+        with open(evidence_file, 'w') as f:
+            json.dump(analysis_data, f, indent=2)
+        
+        return {
+            'success': True,
+            'analysis': analysis_data
+        }
+        
+    except Exception as e:
+        os.remove(filepath)
+        raise Exception(f"Analysis error: {str(e)}")
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -75,43 +155,44 @@ def get_analysis_history():
     return sorted(history, key=lambda x: x.get('timestamp', ''), reverse=True)
 
 def create_visualization_data():
-    """Create data for visualizations"""
-    evidence_dir = Path("appshield_evidence")
-    
+    """Create aggregated stats from evidence files for dashboard visualizations.
+
+    Returns a dict with total_analyzed, modded_count, clean_count, avg_risk_score
+    or None if no evidence files are present.
+    """
+    evidence_dir = Path(app.config.get('EVIDENCE_DIR', 'appshield_evidence'))
+
     if not evidence_dir.exists():
         return None
-    
+
     # Read all evidence files
     data = []
     for json_file in evidence_dir.glob("*.json"):
         try:
             with open(json_file, 'r') as f:
                 evidence = json.load(f)
+                # normalize risk_score
+                if 'risk_score' not in evidence:
+                    evidence['risk_score'] = evidence.get('confidence', 0)
                 data.append(evidence)
         except Exception as e:
             print(f"Error reading {json_file}: {e}")
-    
+
     if not data:
         return None
-        # Defensive: handle empty data and missing columns
-        if not data:
-            return {
-                'total_analyzed': 0,
-                'modded_count': 0,
-                'clean_count': 0,
-                'avg_risk_score': 0,
-                'message': 'No evidence data found.'
-            }
-        df = pd.DataFrame(data)
-        if 'risk_score' not in df.columns:
-            df['risk_score'] = 0
-        stats = {
-            'total_analyzed': len(df),
-            'modded_count': int((df['risk_score'] > 0.5).sum()),
-            'clean_count': int((df['risk_score'] <= 0.5).sum()),
-            'avg_risk_score': float(df['risk_score'].mean()) if len(df) > 0 else 0
-        }
-        return stats
+
+    # Build DataFrame and compute stats defensively
+    df = pd.DataFrame(data)
+    if 'risk_score' not in df.columns:
+        df['risk_score'] = 0
+
+    stats = {
+        'total_analyzed': int(len(df)),
+        'modded_count': int((df['risk_score'] > 0.5).sum()),
+        'clean_count': int((df['risk_score'] <= 0.5).sum()),
+        'avg_risk_score': float(df['risk_score'].mean()) if len(df) > 0 else 0
+    }
+    return stats
 
 @app.route('/')
 def index():
@@ -126,20 +207,39 @@ def index():
 @app.route('/upload', methods=['POST'])
 def upload_file():
     """Handle APK file upload with comprehensive security validation"""
-    # Get client information
-    user_ip = request.remote_addr
-    user_agent = request.headers.get('User-Agent', '')
-    
-    # Check if IP is blocked
-    if is_ip_blocked(user_ip):
-        return jsonify({'error': 'Access denied'}), 403
-    
-    if 'file' not in request.files:
-        return jsonify({'error': 'No file provided'}), 400
-    
-    file = request.files['file']
-    if file.filename == '':
-        return jsonify({'error': 'No file selected'}), 400
+    try:
+        # Get client information
+        user_ip = request.remote_addr
+        user_agent = request.headers.get('User-Agent', '')
+        
+        # Check if IP is blocked
+        if is_ip_blocked(user_ip):
+            return jsonify({'error': 'Access denied', 'message': 'Your IP address has been blocked.'}), 403
+        
+        if 'file' not in request.files:
+            return jsonify({'error': 'No file provided', 'message': 'Please select a file to upload.'}), 400
+        
+        file = request.files['file']
+        if file.filename == '':
+            return jsonify({'error': 'No file selected', 'message': 'Please select a valid APK file.'}), 400
+            
+        if not allowed_file(file.filename):
+            return jsonify({'error': 'Invalid file type', 'message': 'Please upload only APK files.'}), 400
+            
+        try:
+            filename = secure_filename(file.filename)
+            filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            file.save(filepath)
+            
+            # Run APK analysis
+            analysis_result = run_apk_analysis(filepath, filename, user_ip, user_agent)
+            return jsonify(analysis_result)
+            
+        except Exception as e:
+            return jsonify({'error': 'Upload failed', 'message': str(e)}), 500
+            
+    except Exception as e:
+        return jsonify({'error': 'Server error', 'message': str(e)}), 500
     
     if file and allowed_file(file.filename):
         filename = secure_filename(file.filename)
@@ -273,6 +373,46 @@ def get_models():
         'count': len(models)
     })
 
+
+@app.route('/visualize')
+def visualize():
+    """Return visualization JSON for the frontend (prediction and confidence charts)."""
+    evidence_dir = Path(app.config.get('EVIDENCE_DIR', 'appshield_evidence'))
+    if not evidence_dir.exists():
+        return jsonify({'error': 'No evidence directory found'}), 404
+
+    data = []
+    for json_file in evidence_dir.glob('*.json'):
+        try:
+            with open(json_file, 'r') as f:
+                data.append(json.load(f))
+        except Exception as e:
+            print(f"Error reading {json_file}: {e}")
+
+    if not data:
+        return jsonify({'error': 'No analysis data found'}), 404
+
+    df = pd.DataFrame(data)
+    # Ensure required columns exist
+    if 'prediction' not in df.columns:
+        df['prediction'] = 'unknown'
+    if 'confidence' not in df.columns:
+        df['confidence'] = 0.0
+
+    # Prediction distribution
+    pred_counts = df['prediction'].value_counts()
+    pred_fig = go.Figure(data=[go.Pie(labels=pred_counts.index.tolist(), values=pred_counts.values.tolist())])
+    pred_fig.update_layout(title="Prediction Distribution")
+
+    # Confidence histogram
+    conf_fig = go.Figure(data=[go.Histogram(x=df['confidence'].astype(float).tolist(), nbinsx=20)])
+    conf_fig.update_layout(title="Confidence Score Distribution", xaxis_title="Confidence", yaxis_title="Count")
+
+    return jsonify({
+        'prediction_chart': plotly.utils.PlotlyJSONEncoder().encode(pred_fig),
+        'confidence_chart': plotly.utils.PlotlyJSONEncoder().encode(conf_fig)
+    })
+
 @app.route('/security')
 def get_security_info():
     """Get security information and statistics"""
@@ -380,6 +520,35 @@ def visualize():
         'confidence_chart': plotly.utils.PlotlyJSONEncoder().encode(conf_fig),
         'time_chart': plotly.utils.PlotlyJSONEncoder().encode(time_fig) if time_fig else None
     })
+
+@app.route('/health')
+def health():
+    """Health check endpoint for monitoring and CI"""
+    try:
+        # Check if models are available
+        models_available = get_available_models()
+        
+        # Check if evidence directory exists and is writable
+        evidence_dir = Path("appshield_evidence")
+        evidence_dir.mkdir(exist_ok=True)
+        evidence_writable = os.access(evidence_dir, os.W_OK)
+        
+        # Check if upload directory exists and is writable
+        upload_writable = os.access(UPLOAD_FOLDER, os.W_OK)
+        
+        return jsonify({
+            'status': 'healthy',
+            'models_count': len(models_available),
+            'evidence_dir_writable': evidence_writable,
+            'upload_dir_writable': upload_writable,
+            'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
+        }), 200
+    except Exception as e:
+        return jsonify({
+            'status': 'unhealthy',
+            'error': str(e),
+            'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
+        }), 500
 
 if __name__ == '__main__':
     print("🚀 Starting APK ML Detection Web UI...")

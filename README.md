@@ -150,6 +150,21 @@ python -m pytest tests/test_ml/
 python -m pytest tests/test_web/
 ```
 
+Running tests that require the web UI server
+-------------------------------------------
+
+Some tests expect a running web UI at http://localhost:5000. To start the server for tests locally or in CI, run:
+
+```powershell
+# Start the web UI server on localhost:5000
+python scripts/start_test_server.py
+
+# In a new terminal, run the tests that hit the external server
+python -m pytest tests/test_web_ui.py::test_web_ui -q
+```
+
+If you'd prefer tests to start the server in-process, the repository already contains an in-process test (used previously) but CI tends to prefer explicit server lifecycle control like the script above.
+
 ## 📈 Performance
 
 ### Benchmarks
